@@ -1,4 +1,13 @@
 terraform {
+  # Състоянието живее в Azure, не на един лаптоп.
+  # Така и конвейерът в GitHub Actions работи със същото състояние.
+  backend "azurerm" {
+    resource_group_name  = "tfstate-rg"
+    storage_account_name = "tfstatestanislav"
+    container_name       = "tfstate"
+    key                  = "terraform.tfstate"
+  }
+
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"
