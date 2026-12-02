@@ -1,0 +1,10 @@
+# Свалените плъгини — тежки са и се възстановяват с terraform init
+.terraform/
+
+# Състоянието — съдържа тайни и ще живее в Azure Storage (задача 6)
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+
+crash.log
+.DS_Store

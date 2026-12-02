@@ -1,0 +1,7 @@
+resource_group_name   = "contactbook-rg"
+location              = "Spain Central"
+app_service_plan_name = "contactbook-plan"
+app_service_name      = "contactbook"
+github_repo_url       = "https://github.com/nakov/ContactBook"
+github_branch         = "master"
+node_version          = "22-lts"
