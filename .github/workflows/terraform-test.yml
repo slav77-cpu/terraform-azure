@@ -1,0 +1,34 @@
+name: Terraform Test
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Validate configuration
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      # Сваля плъгините. Не иска достъп до Azure.
+      - name: Terraform init
+        run: terraform init
+
+      # Пада, ако някой файл не е форматиран. Затова пускаме fmt локално.
+      - name: Check formatting
+        run: terraform fmt -check
+
+      # Проверява синтаксиса и дали всички препратки сочат към нещо.
+      - name: Validate configuration
+        run: terraform validate
