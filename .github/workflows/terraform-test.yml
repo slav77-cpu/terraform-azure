@@ -21,9 +21,10 @@ jobs:
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
 
-      # Сваля плъгините. Не иска достъп до Azure.
+      # -backend=false: сваля само плъгините, без да ходи до състоянието в Azure.
+      # Проверките по-долу не се нуждаят от него, значи и от достъп до Azure.
       - name: Terraform init
-        run: terraform init
+        run: terraform init -backend=false
 
       # Пада, ако някой файл не е форматиран. Затова пускаме fmt локално.
       - name: Check formatting
